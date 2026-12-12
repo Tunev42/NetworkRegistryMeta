@@ -1,12 +1,15 @@
 from model import modeli
 from controller import controller
-
-name = input("выберите нейросеть(XORNetwork, ANDNetwork, ORNetwork)\n")
-epocha =int(input("введите сколько эпох надо для обучения"))
-if epocha<0 or epocha>1000000:
-    print("обучение эпох должна быть больше 0 но меньше 1000000")
-print("начало обучение нейросети ")
-a =modeli.learn()
-if a:
-    print("модель обучена")
-
+flag =True
+epocha = False
+ai_model =False
+while flag:
+    choises = int(input('введите 1 для выбора эпохи,2 для выбора нейросети,3 для завершения программы\n'))
+    if choises ==1:
+        epocha =True
+    elif choises == 2:
+        ai_model =True
+    elif choises == 3:
+        break
+    else:
+        print("выберите нормально")
