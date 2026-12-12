@@ -1,7 +1,8 @@
-from view import main
+from view import view
+from controller import controller
 class NetworkRegistryMeta(type):
     registry = {}
-    names = main.name
+    names = controller.name
     def __new__(mcs, names, target, namespace, **kwargs):
         doc = namespace.get('forward')
         doc2 = namespace.get('train')
@@ -10,7 +11,8 @@ class NetworkRegistryMeta(type):
 import random
 import math
 
-random.seed(42)class NetworkRegistryMeta(type):
+random.seed(42)
+class NetworkRegistryMeta(type):
     registry={}
     def __new__(mcs, name, bases, namespace, **kwargs):
         forward_fn = namespace.get('forward')
@@ -201,7 +203,7 @@ xor_data_learn = [
 
 network = XORNetwork()
 def learn():
-    for epoc in range(main.epocha):
+    for epoc in range(controller.epocha):
         for x1, x2, target in xor_data_learn:
             network.forward(x1, x2)
             network.train(target)
