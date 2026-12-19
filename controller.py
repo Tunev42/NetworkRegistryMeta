@@ -1,5 +1,5 @@
 from modeli import class_return, get_network_class, train_network
-
+import ctypes
 
 def read_number(prompt, maximum):
     while True:
@@ -24,3 +24,58 @@ def choose_model():
 def train_model(name, epochs):
     network = class_return(f"{name}Network")
     train_network(network, epochs)
+class CommonList:
+    def __init__(self):
+        self._length = 0
+        self._capacity = 1
+        self._array = self.make_array(self._capacity)
+
+    def __len__(self):
+        return self._length
+
+    def __getitem__(self, key):
+        for i in range(self._length):
+            current_key, value = self._array[i]
+
+            if current_key == key:
+                return value
+
+        raise KeyError(key)
+
+    def append_to_common_list(self, key, value):
+        for i in range(self._length):
+            current_key, old_value = self._array[i]
+
+            if current_key == key:
+                self._array[i] = (key, value)
+                return
+
+        if self._length == self._capacity:
+            self._resize(2 * self._capacity)
+
+        self._array[self._length] = (key, value)
+        self._length += 1
+
+    def _resize(self, new_capacity):
+        new_array = self.make_array(new_capacity)
+
+        for i in range(self._length):
+            new_array[i] = self._array[i]
+
+        self._array = new_array
+        self._capacity = new_capacity
+
+    def make_array(self, capacity):
+        return (capacity * ctypes.py_object)()
+
+    def __repr__(self):
+        items = []
+
+        for i in range(self._length):
+            key, value = self._array[i]
+            items.append(f"{key}: {value}")
+
+        return items
+
+
+my_common_list = CommonList()
