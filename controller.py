@@ -69,11 +69,12 @@ class CommonList:
         return (capacity * ctypes.py_object)()
 
     def __repr__(self):
-        items = []
+        items = {}
 
         for i in range(self._length):
             key, value = self._array[i]
-            items.append(f"{key}: {value}")
+            items['key'] = hash(key)
+            items['value'] = hash(value)
 
         return items
 
