@@ -15,7 +15,7 @@ class NetworkRegistryMeta(type):
             raise TypeError(f"{key}: нужно определить {', '.join(missing)}")
 
         cls = super().__new__(mcs, key, bases, namespace, **kwargs)
-        mcs.registry[key] = cls
+        mcs.registry['key'] = cls
 
         return cls
 
@@ -148,10 +148,11 @@ training_data = {
 }
 
 
-def get_network_class(name):
-    if name in registration_errors:
-        raise TypeError(registration_errors[name])
-    return NetworkRegistryMeta.registry[name]
+def get_network_class(key):
+    if key in registration_errors:
+        raise TypeError(registration_errors[key])
+    key = 'key'
+    return NetworkRegistryMeta.registry['key']
 
 
 def class_return(name):
@@ -175,8 +176,9 @@ def train_network(network, epochs):
         )
         NetworkRegistryMeta.registry['value'] = prediction
         print(NetworkRegistryMeta.registry)
+        print(NetworkRegistryMeta.registry['key'])
 
-    return NetworkRegistryMeta.registry
+    return controller.CommonList.append_to_common_list(NetworkRegistryMeta.registry['key'], NetworkRegistryMeta.registry['value'], NetworkRegistryMeta.registry['value'])
 
 
 def train_xor(epochs):
