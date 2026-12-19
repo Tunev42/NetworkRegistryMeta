@@ -1,21 +1,24 @@
 import math
 import random
+import controller
 
 
 class NetworkRegistryMeta(type):
     registry = {}
 
-    def __new__(mcs, name, bases, namespace, **kwargs):
+    def __new__(mcs, key, bases, namespace, **kwargs):
         missing = [
             method for method in ("forward", "train")
             if not callable(namespace.get(method))
         ]
         if missing:
-            raise TypeError(f"{name}: нужно определить {', '.join(missing)}")
+            raise TypeError(f"{key}: нужно определить {', '.join(missing)}")
 
-        cls = super().__new__(mcs, name, bases, namespace, **kwargs)
-        mcs.registry[name] = cls
+        cls = super().__new__(mcs, key, bases, namespace, **kwargs)
+        mcs.registry[key] = cls
+
         return cls
+
 
 
 random.seed(42)
@@ -170,6 +173,10 @@ def train_network(network, epochs):
             f"Входы {x1}, {x2} | Выход {output:.4f} | "
             f"Ответ {prediction} | Ожидалось {target}"
         )
+        NetworkRegistryMeta.registry['value'] = prediction
+        print(NetworkRegistryMeta.registry)
+
+    return NetworkRegistryMeta.registry
 
 
 def train_xor(epochs):
