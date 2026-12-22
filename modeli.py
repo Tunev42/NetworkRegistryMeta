@@ -4,7 +4,7 @@ import controller
 
 
 class NetworkRegistryMeta(type):
-    registry = {}
+    registry = controller.CommonList()
 
     def __new__(mcs, key, bases, namespace, **kwargs):
         missing = [
@@ -15,7 +15,7 @@ class NetworkRegistryMeta(type):
             raise TypeError(f"{key}: нужно определить {', '.join(missing)}")
 
         cls = super().__new__(mcs, key, bases, namespace, **kwargs)
-        mcs.registry['key'] = cls
+        mcs.registry.append_to_common_list('key', cls)
 
         return cls
 
@@ -162,6 +162,7 @@ def class_return(name):
 
 def train_network(network, epochs):
     examples = training_data[type(network).__name__]
+    predictions =[]
     for _ in range(epochs):
         for x1, x2, target in examples:
             network.forward(x1, x2)
@@ -170,15 +171,11 @@ def train_network(network, epochs):
     for x1, x2, target in examples:
         output = network.forward(x1, x2)
         prediction = int(output > 0.5)
-        print(
-            f"Входы {x1}, {x2} | Выход {output:.4f} | "
-            f"Ответ {prediction} | Ожидалось {target}"
-        )
-        NetworkRegistryMeta.registry['value'] = prediction
-        print(NetworkRegistryMeta.registry)
-        print(NetworkRegistryMeta.registry['key'])
+        predictions.append(prediction)
+        NetworkRegistryMeta.registry.append_to_common_list('value', predictions)
 
-    return controller.CommonList.append_to_common_list(NetworkRegistryMeta.registry['key'], NetworkRegistryMeta.registry['value'], NetworkRegistryMeta.registry['value'])
+    return NetworkRegistryMeta.registry
+
 
 
 def train_xor(epochs):
