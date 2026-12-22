@@ -1,4 +1,3 @@
-from modeli import class_return, get_network_class, train_network
 import ctypes
 
 def read_number(prompt, maximum):
@@ -10,20 +9,22 @@ def read_number(prompt, maximum):
         except ValueError:
             pass
 
-        print(f"Введите целое число от 1 до {maximum}.")
+        print(f"Введите целое число от 1 до {maximum}")
 
 
 def choose_model():
+    from modeli import get_network_class
     names = ("XOR", "OR", "AND")
-    number = read_number("Выберите сеть (1 - XOR, 2 - OR, 3 - AND): ", 3)
+    number = read_number("Выберите сеть (1 XOR, 2 OR, 3 AND): ", 3)
     name = names[number - 1]
     get_network_class(f"{name}Network")
     return name
 
 
 def train_model(name, epochs):
+    from modeli import class_return, train_network
     network = class_return(f"{name}Network")
-    train_network(network, epochs)
+    return train_network(network,epochs)
 class CommonList:
     def __init__(self):
         self._length = 0
@@ -77,6 +78,5 @@ class CommonList:
             items['value'] = hash(value)
 
         return items
-
 
 my_common_list = CommonList()
